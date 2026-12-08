@@ -1,0 +1,70 @@
+{
+  "subset": "FD001",
+  "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "models": {
+    "linear": {
+      "cv_rmse": 16.552,
+      "test_rmse": 15.422,
+      "test_score": 435.365
+    },
+    "random_forest": {
+      "cv_rmse": 13.344,
+      "test_rmse": 12.703,
+      "test_score": 245.105
+    },
+    "xgboost": {
+      "cv_rmse": 12.943,
+      "test_rmse": 13.321,
+      "test_score": 267.495
+    },
+    "cnn_1d": {
+      "cv_rmse": 15.216,
+      "test_rmse": 14.959,
+      "test_score": 445.191
+    }
+  },
+  "alerts": {
+    "xgboost_oof_all_train_cycles": {
+      "precision": 0.9158316633266533,
+      "recall": 0.914,
+      "n_positive": 3000,
+      "n": 20631
+    },
+    "xgboost_test_last_cycle": {
+      "precision": 0.9565217391304348,
+      "recall": 0.88,
+      "n_positive": 25,
+      "n": 100
+    },
+    "cnn_test_last_cycle": {
+      "precision": 0.9523809523809523,
+      "recall": 0.8,
+      "n_positive": 25,
+      "n": 100
+    }
+  },
+  "health_indicator_corr_with_rul": 0.741,
+  "feature_benchmark": {
+    "rows": 4168,
+    "sensors": 14,
+    "naive_s": 1.395,
+    "vectorised_s": 0.0195,
+    "speedup": 71.5,
+    "max_abs_diff": 1.3322676295501878e-15
+  }
+}

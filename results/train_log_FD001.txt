@@ -1,0 +1,48 @@
+FD001: 100 train engines, 100 test engines, 14/21 useful sensors: ['s2', 's3', 's4', 's7', 's8', 's9', 's11', 's12', 's13', 's14', 's15', 's17', 's20', 's21']
+feature benchmark: {'rows': 4168, 'sensors': 14, 'naive_s': 1.395, 'vectorised_s': 0.0195, 'speedup': 71.5, 'max_abs_diff': 1.3322676295501878e-15}
+linear         CV RMSE 16.55  test RMSE 15.42  score 435
+random_forest  CV RMSE 13.34  test RMSE 12.70  score 245
+xgboost        CV RMSE 12.94  test RMSE 13.32  score 267
+cnn_1d         val RMSE 15.22  test RMSE 14.96  score 445
+alerts: {
+ "xgboost_oof_all_train_cycles": {
+  "precision": 0.9158316633266533,
+  "recall": 0.914,
+  "n_positive": 3000,
+  "n": 20631
+ },
+ "xgboost_test_last_cycle": {
+  "precision": 0.9565217391304348,
+  "recall": 0.88,
+  "n_positive": 25,
+  "n": 100
+ },
+ "cnn_test_last_cycle": {
+  "precision": 0.9523809523809523,
+  "recall": 0.8,
+  "n_positive": 25,
+  "n": 100
+ }
+}
+# Results — FD001
+
+Test RMSE is on the last cycle of each test engine, true RUL capped at 125. CV RMSE is engine-wise 5-fold GroupKFold (trees) or a 20% held-out engine split (CNN).
+
+| Model | CV RMSE | Test RMSE | NASA score |
+|---|---|---|---|
+| linear | 16.55 | 15.42 | 435 |
+| random_forest | 13.34 | 12.70 | 245 |
+| xgboost | 12.94 | 13.32 | 267 |
+| cnn_1d | 15.22 | 14.96 | 445 |
+
+Alert rule (predicted RUL < 30):
+
+| Where | Precision | Recall | Positives / N |
+|---|---|---|---|
+| xgboost_oof_all_train_cycles | 0.92 | 0.91 | 3000 / 20631 |
+| xgboost_test_last_cycle | 0.96 | 0.88 | 25 / 100 |
+| cnn_test_last_cycle | 0.95 | 0.80 | 25 / 100 |
+
+Feature extraction on 4168 rows × 14 sensors: naive loop 1.395 s, vectorised 0.0195 s (**71.5×**, max abs diff 1.3e-15).
+
+PCA health indicator correlation with true RUL: +0.74.

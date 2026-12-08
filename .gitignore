@@ -1,0 +1,5 @@
+data/raw/
+__pycache__/
+*.pkl
+# 63 MB; rebuilt by src/train.py
+models/*random_forest.joblib
